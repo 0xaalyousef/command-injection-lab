@@ -1,0 +1,11 @@
+# One-command launcher for the lab:   docker compose up --build
+# Binds to 127.0.0.1 ONLY so the vulnerable app is never reachable from
+# other machines on your network. It is still intentionally vulnerable —
+# keep it local.
+services:
+  pinglab:
+    build: .
+    container_name: command-injection-lab
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: "no"

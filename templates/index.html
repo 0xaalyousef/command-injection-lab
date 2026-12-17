@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Command Injection Lab — Home{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Network Ping Utility</h1>
+    <p class="sub">An internal tool for checking host availability. Pick a level to begin.</p>
+    <p class="hint-line">
+      Each level implements the same ping feature with stronger input filtering.
+      Your job: get command execution anyway. Find the <code>flag_levelN.txt</code> at each stage.
+    </p>
+  </section>
+
+  <section class="level-grid">
+    {% for num, meta in levels.items() %}
+      <a class="level-card" href="{{ url_for('level' ~ num) }}">
+        <div class="level-num">{{ num }}</div>
+        <div class="level-body">
+          <h3>{{ meta.title }}</h3>
+          <p>{{ meta.blurb }}</p>
+        </div>
+        <div class="level-go">Open →</div>
+      </a>
+    {% endfor %}
+  </section>
+{% endblock %}

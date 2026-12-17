@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Command Injection Lab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-mark">&gt;_</span> PingLab
+    </a>
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('level1') }}">1</a>
+      <a href="{{ url_for('level2') }}">2</a>
+      <a href="{{ url_for('level3') }}">3</a>
+      <a href="{{ url_for('level4') }}">4</a>
+    </nav>
+  </header>
+
+  <div class="warn-banner">
+    ⚠ Intentionally vulnerable — for local training only. Do not expose to the internet.
+  </div>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    Command Injection Lab · a hands-on web-security training lab
+  </footer>
+</body>
+</html>

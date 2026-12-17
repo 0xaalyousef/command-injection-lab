@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ meta.title }}{% endblock %}
+
+{% block content %}
+  <section class="level-head">
+    <span class="pill">Level {{ level }}</span>
+    <h1>{{ meta.title }}</h1>
+    <p class="sub">{{ meta.blurb }}</p>
+  </section>
+
+  <section class="panel">
+    <form method="post" class="ping-form" id="pingForm">
+      <label for="ip">Host / IP address to ping</label>
+      <div class="input-row">
+        <input type="text" id="ip" name="ip" placeholder="127.0.0.1"
+               value="{{ request.form.get('ip', '') }}" autocomplete="off" spellcheck="false">
+        <button type="submit">Ping</button>
+      </div>
+      {% if client_side %}
+        <p class="field-note" id="clientNote">
+          This form validates the IP address in your browser before sending.
+        </p>
+      {% endif %}
+      <p class="field-err" id="clientErr" style="display:none;">
+        Please enter a valid IPv4 address (e.g. 127.0.0.1).
+      </p>
+    </form>
+  </section>
+
+  {% if output is not none %}
+    <section class="panel">
+      <div class="output-label">Output</div>
+      <pre class="output">{{ output }}</pre>
+    </section>
+  {% endif %}
+
+  <section class="panel accordions">
+    <details>
+      <summary>💡 Hint</summary>
+      <p>{{ meta.hint }}</p>
+    </details>
+    <details>
+      <summary>🔓 Solution (spoiler)</summary>
+      <p>{{ meta.solution }}</p>
+    </details>
+  </section>
+
+  {% if client_side %}
+  <script>
+    // --- Client-side-only validation (Level {{ level }}) ---
+    // This is deliberately the ONLY check on this page. It runs in the browser,
+    // so anything that bypasses the browser (Burp Suite, curl, disabling JS)
+    // sends the raw value straight to the server.
+    (function () {
+      var form = document.getElementById('pingForm');
+      var ip   = document.getElementById('ip');
+      var err  = document.getElementById('clientErr');
+      var ipv4 = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+      form.addEventListener('submit', function (e) {
+        if (!ipv4.test(ip.value.trim())) {
+          e.preventDefault();
+          err.style.display = 'block';
+        } else {
+          err.style.display = 'none';
+        }
+      });
+    })();
+  </script>
+  {% endif %}
+{% endblock %}
